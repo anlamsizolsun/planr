@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Planr">
+<meta name="theme-color" content="#F0EDE6">
+<title>Planr.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F0EDE6;--bg2:#E4E0D8;--bg3:#D6D1C8;
+  --ink:#111110;--ink2:#555550;--ink3:#99978F;
+  --orange:#F06800;--orange-lt:#FDEBD8;
+  --white:#FAFAF8;--r:14px;--rs:8px;
+  --f:'DM Sans',Helvetica,Arial,sans-serif;
+}
+html,body{height:100%;background:var(--bg);font-family:var(--f);color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden}
+.app{max-width:430px;margin:0 auto;background:var(--bg);height:100vh;overflow-y:auto;position:relative}
+.screen{display:none;min-height:100vh}
+.screen.on{display:block}
+.page{display:none;padding-bottom:90px}
+.page.on{display:block}
+
+/* LOGIN */
+.lw{padding:3rem 1.5rem}
+.ll{margin-bottom:4px}
+.ll svg{height:20px;width:auto}
+.ls{font-size:13px;color:var(--ink3);margin-bottom:2.5rem;font-weight:300}
+.fi{margin-bottom:1rem}
+.fi label{font-size:10px;color:var(--ink3);display:block;margin-bottom:5px;letter-spacing:1px;text-transform:uppercase}
+.fi input{width:100%;padding:13px 14px;background:var(--bg2);border:none;border-radius:var(--rs);font-size:15px;color:var(--ink);outline:none;font-family:var(--f)}
+.fi input:focus{background:var(--bg3)}
+.bm{width:100%;padding:14px;background:var(--ink);color:var(--bg);border:none;border-radius:var(--rs);font-size:15px;font-weight:500;cursor:pointer;font-family:var(--f)}
+.bs{width:100%;padding:13px;background:transparent;border:1px solid var(--bg3);color:var(--ink2);border-radius:var(--rs);font-size:14px;cursor:pointer;margin-top:.75rem;font-family:var(--f)}
+.lt{font-size:13px;color:var(--ink3);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* HEADER */
+.mh{padding:1.25rem 1.5rem 0}
+.ht{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem}
+.bd{font-size:88px;font-weight:300;line-height:1;letter-spacing:-5px;color:var(--ink)}
+.hr{text-align:right;padding-top:10px}
+.mn{font-size:13px;font-weight:500;letter-spacing:2px;color:var(--ink)}
+.yn{font-size:12px;color:var(--ink3);font-weight:300}
+.wb{display:inline-block;background:var(--orange);color:#fff;font-size:10px;font-weight:500;padding:4px 12px;border-radius:99px;letter-spacing:1px;margin-top:6px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;cursor:pointer;color:var(--ink);border:1px solid var(--bg3);margin-top:6px;margin-left:auto}
+
+/* CALENDAR */
+.cw{padding:0 1.5rem 1rem}
+.cdh{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.cdl{text-align:center;font-size:9px;color:var(--ink3);letter-spacing:1px;padding:2px 0;font-weight:500}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cc{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:400;cursor:pointer;position:relative;transition:transform .1s;font-family:var(--f)}
+.cc:active{transform:scale(.92)}
+.cc.emp{background:transparent;cursor:default}
+.cc.past{background:var(--ink);color:var(--bg)}
+.cc.today{background:var(--orange);color:#fff;font-weight:500}
+.cc.fut{background:var(--bg2);color:var(--ink3)}
+.cc.dot::after{content:'';position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:3px;height:3px;border-radius:50%;background:var(--orange)}
+.cc.today.dot::after{background:#fff}
+.cc.past.dot::after{background:var(--orange-lt)}
+
+/* TABS */
+.tabs{display:flex;padding:0 1.5rem;gap:6px;margin-bottom:1rem}
+.tb{padding:8px 18px;border-radius:99px;font-size:13px;cursor:pointer;border:none;background:var(--bg2);color:var(--ink3);font-family:var(--f);transition:all .15s}
+.tb.on{background:var(--ink);color:var(--bg);font-weight:500}
+.ca{padding:0 1.5rem 1rem}
+
+/* STATS */
+.sr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:1rem}
+.sb{background:var(--white);border-radius:var(--r);padding:1rem}
+.sl{font-size:10px;color:var(--ink3);margin-bottom:4px;letter-spacing:.5px}
+.sn{font-size:30px;font-weight:300;color:var(--ink);line-height:1;letter-spacing:-1px}
+.sb.acc{background:var(--orange)}
+.sb.acc .sl{color:rgba(255,255,255,.65)}
+.sb.acc .sn{color:#fff}
+
+/* PROGRESS */
+.pw{background:var(--white);border-radius:var(--r);padding:1rem;margin-bottom:1rem}
+.pt{display:flex;justify-content:space-between;margin-bottom:8px;align-items:center}
+.ptl{font-size:12px;color:var(--ink)}
+.ptp{font-size:12px;font-weight:500;color:var(--orange)}
+.ptr{background:var(--bg2);border-radius:99px;height:5px;overflow:hidden}
+.ptb{height:100%;background:var(--orange);border-radius:99px;transition:width .5s}
+
+.sec-div{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink3);font-weight:500;margin:1.25rem 0 .75rem;display:flex;align-items:center;gap:8px}
+.sec-div::after{content:'';flex:1;height:.5px;background:var(--bg3)}
+
+/* TODAY TASK */
+.tt{background:var(--white);border-radius:var(--r);padding:.9rem 1rem;margin-bottom:.5rem;display:flex;align-items:center;gap:10px}
+.tc{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--bg3);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;transition:all .15s}
+.tc.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.ttx{font-size:14px;color:var(--ink);flex:1;font-weight:300}
+.ttx.dn{color:var(--ink3);text-decoration:line-through}
+
+/* CAT CARDS */
+.kk{background:var(--white);border-radius:var(--r);padding:1rem;margin-bottom:.75rem}
+.kh{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+.kl{display:flex;align-items:center;gap:10px}
+.ki{width:36px;height:36px;border-radius:var(--rs);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:18px;overflow:hidden;cursor:pointer;position:relative;flex-shrink:0}
+.ki img{width:100%;height:100%;object-fit:cover;border-radius:var(--rs)}
+.ki-ov{position:absolute;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;border-radius:var(--rs);font-size:12px;color:#fff}
+.ki:hover .ki-ov{display:flex}
+.ki input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.kn{font-size:14px;font-weight:500;color:var(--ink)}
+.km{font-size:11px;color:var(--ink3);margin-top:1px;font-weight:300}
+.kr{display:flex;align-items:center;gap:6px}
+.kc{background:var(--bg2);color:var(--ink2);font-size:10px;font-weight:500;padding:3px 8px;border-radius:99px}
+.kc.or{background:var(--orange-lt);color:var(--orange)}
+.ch{font-size:9px;color:var(--ink3);transition:transform .2s}
+.ch.op{transform:rotate(180deg)}
+.tw{display:none;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--bg2)}
+.tw.op{display:block}
+.tr{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--bg)}
+.tr:last-of-type{border-bottom:none}
+.trch{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--bg3);cursor:pointer;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;font-size:10px;transition:all .15s}
+.trch.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.trb{flex:1}
+.trx{font-size:14px;color:var(--ink);line-height:1.4;font-weight:300}
+.trx.dn{color:var(--ink3);text-decoration:line-through}
+.chips{display:flex;gap:4px;margin-top:3px;flex-wrap:wrap}
+.chip{font-size:10px;padding:2px 7px;border-radius:99px;background:var(--bg2);color:var(--ink3)}
+.ar{display:flex;gap:6px;margin-top:.5rem}
+.ar input{flex:1;padding:10px 12px;background:var(--bg);border:none;border-radius:var(--rs);font-size:14px;color:var(--ink);outline:none;font-family:var(--f);font-weight:300}
+.ar input::placeholder{color:var(--ink3)}
+.ar button{padding:10px 16px;background:var(--orange);color:#fff;border:none;border-radius:var(--rs);font-size:18px;cursor:pointer}
+.acb{width:100%;padding:12px;background:transparent;border:1.5px dashed var(--bg3);border-radius:var(--r);color:var(--ink3);font-size:13px;cursor:pointer;font-family:var(--f);margin-top:.25rem}
+
+/* ARCHIVE */
+.arch{margin-top:1.5rem}
+.archl{font-size:10px;color:var(--ink3);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-weight:500}
+.archi{font-size:13px;color:var(--ink3);padding:7px 0;text-decoration:line-through;border-bottom:1px solid var(--bg2);display:flex;justify-content:space-between;font-weight:300}
+
+/* DAY VIEW */
+.dv-header{display:flex;align-items:center;gap:10px;padding:1.25rem 1.5rem .75rem}
+.bk{width:36px;height:36px;border-radius:50%;background:var(--bg2);border:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.dvt{font-size:20px;font-weight:400;color:var(--ink);letter-spacing:-.5px}
+.dvs{font-size:13px;color:var(--ink3);font-weight:300}
+.dv-body{padding:0 1.5rem 5rem}
+.dtr{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--bg2)}
+.dtc{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--bg3);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;transition:all .15s}
+.dtc.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.dtx{font-size:14px;color:var(--ink);flex:1;font-weight:300}
+.dtx.dn{color:var(--ink3);text-decoration:line-through}
+.dtcat{font-size:10px;color:var(--ink3);background:var(--bg2);padding:2px 7px;border-radius:99px}
+
+/* BOTTOM NAV */
+.bn{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;display:flex;background:var(--white);border-top:1px solid var(--bg2);padding:12px 0 20px;z-index:999}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border:none;background:transparent;font-family:var(--f);padding:0}
+.ni-ic{font-size:22px;line-height:1;opacity:.4}
+.ni-lb{font-size:9px;color:var(--ink3);letter-spacing:.5px}
+.ni.on .ni-ic{opacity:1}
+.ni.on .ni-lb{color:var(--orange)}
+
+/* MODALS */
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.25);display:none;align-items:flex-end;justify-content:center;z-index:9999}
+.ov.op{display:flex}
+.sh{background:var(--bg);border-radius:20px 20px 0 0;padding:1.5rem;width:100%;max-width:430px;max-height:80vh;overflow-y:auto}
+.shh{width:36px;height:4px;background:var(--bg3);border-radius:2px;margin:0 auto 1.25rem}
+.sht{font-size:16px;font-weight:400;color:var(--ink);margin-bottom:1.25rem;letter-spacing:-.3px}
+.sha{display:flex;gap:8px;margin-top:1.25rem}
+.sha button{flex:1;padding:13px;border-radius:var(--rs);font-size:14px;cursor:pointer;border:none;font-family:var(--f)}
+.bcl{background:var(--bg2);color:var(--ink2)}
+.bco{background:var(--orange);color:#fff;font-weight:500}
+.igr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:1rem}
+.io{aspect-ratio:1;border-radius:var(--rs);background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:20px;cursor:pointer;border:2px solid transparent;overflow:hidden;position:relative}
+.io.sl{border-color:var(--orange);background:var(--orange-lt)}
+.io img{width:100%;height:100%;object-fit:cover;border-radius:var(--rs)}
+.io-up{background:var(--bg3);position:relative}
+.io-up input{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+</style>
+</head>
+<body>
+<div class="app" id="APP">
+
+<!-- LOGIN -->
+<div class="screen on" id="S-login">
+<div class="lw">
+  <div class="ll">
+    <svg viewBox="0 0 29.82 11.15" xmlns="http://www.w3.org/2000/svg" style="height:22px;width:auto"><defs><style>.c1{fill:#1b1b1b}.c2{fill:#f56b10}</style></defs><path class="c1" d="M5.4,2.94c.52.55.77,1.36.77,2.43,0,1.12-.25,1.98-.76,2.57s-1.16.88-1.95.88c-.51,0-.93-.13-1.27-.38-.18-.14-.36-.35-.54-.62v3.33H0V2.25h1.6v.94c.18-.28.37-.5.57-.66.37-.29.81-.43,1.32-.43.75,0,1.38.28,1.9.83ZM4.45,5.44c0-.49-.11-.93-.34-1.31s-.59-.57-1.09-.57c-.61,0-1.02.29-1.25.86-.12.3-.18.69-.18,1.16,0,.74.2,1.26.59,1.56.23.18.51.26.83.26.46,0,.82-.18,1.06-.54s.37-.84.37-1.44Z"/><path class="c1" d="M7.41,0h1.67v8.64h-1.67V0Z"/><path class="c1" d="M10.95,2.94c.44-.56,1.2-.84,2.27-.84.7,0,1.32.14,1.86.42s.81.8.81,1.57v2.93c0,.2,0,.45.01.74.01.22.04.37.1.45s.14.14.25.19v.25h-1.82c-.05-.13-.09-.25-.11-.36s-.04-.24-.05-.39c-.23.25-.5.46-.8.64-.36.21-.77.31-1.22.31-.58,0-1.06-.17-1.43-.5s-.57-.8-.57-1.4c0-.79.3-1.35.91-1.71.33-.19.82-.33,1.46-.41l.57-.07c.31-.04.53-.09.66-.15.24-.1.36-.26.36-.47,0-.26-.09-.44-.27-.54s-.45-.15-.8-.15c-.39,0-.67.1-.84.29-.12.14-.2.34-.23.59h-1.61c.04-.56.19-1.02.47-1.38ZM12.19,7.43c.16.13.35.19.57.19.36,0,.69-.11.99-.32s.46-.6.47-1.15v-.62c-.11.07-.21.12-.32.16s-.25.08-.44.11l-.38.07c-.35.06-.6.14-.76.23-.26.15-.39.39-.39.71,0,.29.08.49.24.62Z"/><path class="c1" d="M20.39,3.49c-.57,0-.96.24-1.17.72-.11.25-.16.58-.16.97v3.46h-1.66V2.26h1.61v.93c.21-.33.42-.56.61-.71.34-.26.78-.39,1.31-.39.66,0,1.2.17,1.62.52s.63.92.63,1.72v4.3h-1.71v-3.88c0-.34-.04-.59-.13-.77-.16-.33-.48-.49-.94-.49Z"/><path class="c1" d="M27.93,3.79c-.67,0-1.12.22-1.35.66-.13.25-.19.62-.19,1.14v3.05h-1.68V2.25h1.59v1.11c.26-.43.48-.72.67-.87.31-.26.72-.39,1.22-.39.03,0,.06,0,.08,0s.07,0,.14,0v1.71c-.11-.01-.2-.02-.28-.02s-.15,0-.2,0Z"/><path class="c2" d="M28.04,6.89h1.77v1.75h-1.77v-1.75Z"/></svg>
+  </div>
+  <div class="ls" style="margin-top:8px">Günlük düzenini kur, hedefine odaklan.</div>
+  <div class="fi"><label>E-posta</label><input id="le" type="email" autocomplete="email"></div>
+  <div class="fi"><label>Şifre</label><input id="lp" type="password" autocomplete="current-password"></div>
+  <button class="bm" onclick="doLogin()">Giriş yap</button>
+  <button class="bs" onclick="showScreen('S-reg')">Yeni hesap oluştur</button>
+</div>
+</div>
+
+<!-- REGISTER -->
+<div class="screen" id="S-reg">
+<div class="lw">
+  <div class="ll"><svg viewBox="0 0 29.82 11.15" xmlns="http://www.w3.org/2000/svg" style="height:22px;width:auto"><defs><style>.c1{fill:#1b1b1b}.c2{fill:#f56b10}</style></defs><path class="c1" d="M5.4,2.94c.52.55.77,1.36.77,2.43,0,1.12-.25,1.98-.76,2.57s-1.16.88-1.95.88c-.51,0-.93-.13-1.27-.38-.18-.14-.36-.35-.54-.62v3.33H0V2.25h1.6v.94c.18-.28.37-.5.57-.66.37-.29.81-.43,1.32-.43.75,0,1.38.28,1.9.83ZM4.45,5.44c0-.49-.11-.93-.34-1.31s-.59-.57-1.09-.57c-.61,0-1.02.29-1.25.86-.12.3-.18.69-.18,1.16,0,.74.2,1.26.59,1.56.23.18.51.26.83.26.46,0,.82-.18,1.06-.54s.37-.84.37-1.44Z"/><path class="c1" d="M7.41,0h1.67v8.64h-1.67V0Z"/><path class="c1" d="M10.95,2.94c.44-.56,1.2-.84,2.27-.84.7,0,1.32.14,1.86.42s.81.8.81,1.57v2.93c0,.2,0,.45.01.74.01.22.04.37.1.45s.14.14.25.19v.25h-1.82c-.05-.13-.09-.25-.11-.36s-.04-.24-.05-.39c-.23.25-.5.46-.8.64-.36.21-.77.31-1.22.31-.58,0-1.06-.17-1.43-.5s-.57-.8-.57-1.4c0-.79.3-1.35.91-1.71.33-.19.82-.33,1.46-.41l.57-.07c.31-.04.53-.09.66-.15.24-.1.36-.26.36-.47,0-.26-.09-.44-.27-.54s-.45-.15-.8-.15c-.39,0-.67.1-.84.29-.12.14-.2.34-.23.59h-1.61c.04-.56.19-1.02.47-1.38ZM12.19,7.43c.16.13.35.19.57.19.36,0,.69-.11.99-.32s.46-.6.47-1.15v-.62c-.11.07-.21.12-.32.16s-.25.08-.44.11l-.38.07c-.35.06-.6.14-.76.23-.26.15-.39.39-.39.71,0,.29.08.49.24.62Z"/><path class="c1" d="M20.39,3.49c-.57,0-.96.24-1.17.72-.11.25-.16.58-.16.97v3.46h-1.66V2.26h1.61v.93c.21-.33.42-.56.61-.71.34-.26.78-.39,1.31-.39.66,0,1.2.17,1.62.52s.63.92.63,1.72v4.3h-1.71v-3.88c0-.34-.04-.59-.13-.77-.16-.33-.48-.49-.94-.49Z"/><path class="c1" d="M27.93,3.79c-.67,0-1.12.22-1.35.66-.13.25-.19.62-.19,1.14v3.05h-1.68V2.25h1.59v1.11c.26-.43.48-.72.67-.87.31-.26.72-.39,1.22-.39.03,0,.06,0,.08,0s.07,0,.14,0v1.71c-.11-.01-.2-.02-.28-.02s-.15,0-.2,0Z"/><path class="c2" d="M28.04,6.89h1.77v1.75h-1.77v-1.75Z"/></svg></div>
+  <div class="ls" style="margin-top:8px">Seni tanıyalım.</div>
+  <div class="fi"><label>Ad Soyad</label><input id="rn" placeholder="Erhan Bayazıt" autocomplete="name"></div>
+  <div class="fi"><label>E-posta</label><input id="re" type="email" placeholder="sen@example.com" autocomplete="email"></div>
+  <div class="fi"><label>Şifre</label><input id="rp" type="password" placeholder="••••••••" autocomplete="new-password"></div>
+  <button class="bm" onclick="doReg()">Kayıt ol</button>
+  <div style="margin-top:1rem;text-align:center"><span class="lt" onclick="showScreen('S-login')">Zaten hesabım var</span></div>
+</div>
+</div>
+
+<!-- MAIN -->
+<div class="screen" id="S-main">
+  <div class="mh">
+    <div class="ht">
+      <div class="bd" id="hd">21</div>
+      <div class="hr">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div><div class="mn" id="hm">NİSAN</div><div class="yn" id="hy">2026</div></div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+            <span class="wb" id="hw">SAL</span>
+            <div class="av" id="av" onclick="logout()">EB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="cw">
+    <div class="cdh">
+      <div class="cdl">PT</div><div class="cdl">SA</div><div class="cdl" style="color:var(--orange)">ÇA</div><div class="cdl">PE</div><div class="cdl">CU</div><div class="cdl">CT</div><div class="cdl">PZ</div>
+    </div>
+    <div class="cg" id="cgrid"></div>
+  </div>
+
+  <!-- ANA SAYFA -->
+  <div class="page on" id="P-home">
+    <div class="tabs">
+      <button class="tb on" id="tb-cal" onclick="swTab('cal')">Takvim</button>
+      <button class="tb" id="tb-gen" onclick="swTab('gen')">Genel Görevler</button>
+    </div>
+    <div class="ca">
+      <div id="V-cal">
+        <div class="sr">
+          <div class="sb acc"><div class="sl">Bugün tamamlanan</div><div class="sn" id="sd">0</div></div>
+          <div class="sb"><div class="sl">Bekleyen</div><div class="sn" id="sp">0</div></div>
+        </div>
+        <div class="pw">
+          <div class="pt"><span class="ptl">Günlük ilerleme</span><span class="ptp" id="pp">0%</span></div>
+          <div class="ptr"><div class="ptb" id="pb" style="width:0%"></div></div>
+        </div>
+        <div class="sec-div">Bugünün takvim görevleri</div>
+        <div id="todaylist"></div>
+        <div class="ar" style="margin-top:.75rem">
+          <input id="tdinput" placeholder="Bugüne takvim görevi ekle..." onkeydown="if(event.key==='Enter')addToday()">
+          <button onclick="addToday()">+</button>
+        </div>
+      </div>
+      <div id="V-gen" style="display:none">
+        <div id="catlist"></div>
+        <button class="acb" onclick="openAC()">+ Yeni kategori ekle</button>
+        <div id="archlist"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAKVİM SAYFASI -->
+  <div class="page" id="P-cal">
+    <div class="ca" style="margin-top:.5rem">
+      <div class="sec-div">Yaklaşan Takvim Görevleri</div>
+      <div style="font-size:13px;color:var(--ink3);font-weight:300;margin-bottom:1rem">Takvimden bir güne tıkla, görev ekle veya düzenle.</div>
+      <div id="cal-upcoming"></div>
+    </div>
+  </div>
+
+  <!-- GÖREVLER SAYFASI -->
+  <div class="page" id="P-tasks">
+    <div class="ca" style="margin-top:.5rem">
+      <div class="sec-div">Genel Görevler</div>
+      <div id="tasklist2"></div>
+      <button class="acb" onclick="openAC()">+ Yeni kategori ekle</button>
+      <div id="archlist2"></div>
+    </div>
+  </div>
+
+  <div class="bn">
+    <button class="ni on" id="nb-home" onclick="navTo('home')">
+      <span class="ni-ic">⊞</span><span class="ni-lb">ANA SAYFA</span>
+    </button>
+    <button class="ni" id="nb-cal" onclick="navTo('cal')">
+      <span class="ni-ic">◎</span><span class="ni-lb">TAKVİM</span>
+    </button>
+    <button class="ni" id="nb-tasks" onclick="navTo('tasks')">
+      <span class="ni-ic">☰</span><span class="ni-lb">GÖREVLER</span>
+    </button>
+  </div>
+</div>
+
+<!-- GÜN DETAY -->
+<div class="screen" id="S-day">
+  <div class="dv-header">
+    <button class="bk" onclick="showScreen('S-main')">←</button>
+    <div><div class="dvt" id="dvt"></div><div class="dvs" id="dvs"></div></div>
+  </div>
+  <div class="dv-body">
+    <div class="sec-div">Takvim Görevleri</div>
+    <div id="dvtasks"></div>
+    <div class="ar" style="margin-top:.75rem">
+      <input id="dvinput" placeholder="Bu güne görev ekle..." onkeydown="if(event.key==='Enter')addDayT()">
+      <button onclick="addDayT()">+</button>
+    </div>
+    <div class="sec-div" style="margin-top:1.5rem">Genel Bekleyenler</div>
+    <div id="dvgen"></div>
+  </div>
+</div>
+
+</div>
+
+<!-- MODAL KATEGORİ -->
+<div class="ov" id="M-cat">
+<div class="sh">
+  <div class="shh"></div>
+  <div class="sht">Yeni kategori</div>
+  <div class="fi"><label>Kategori adı</label><input id="cn" placeholder="Örn: Freelance, Kariyer..."></div>
+  <div style="font-size:10px;color:var(--ink3);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;font-weight:500">İkon seç veya yükle</div>
+  <div class="igr" id="igrid"></div>
+  <div class="sha">
+    <button class="bcl" onclick="cM('M-cat')">İptal</button>
+    <button class="bco" onclick="addCat()">Ekle</button>
+  </div>
+</div>
+</div>
+
+<!-- MODAL MEDYA -->
+<div class="ov" id="M-med">
+<div class="sh">
+  <div class="shh"></div>
+  <div class="sht" id="mmt">Medya ekle</div>
+  <div class="fi"><label>Not</label><input id="mmn" placeholder="Notunu yaz..."></div>
+  <div class="fi"><label>Görsel URL</label><input id="mmi" type="url" placeholder="https://..."></div>
+  <div class="fi"><label>Ses URL</label><input id="mma" type="url" placeholder="https://...mp3"></div>
+  <div class="sha">
+    <button class="bcl" onclick="cM('M-med')">İptal</button>
+    <button class="bco" onclick="savMed()">Kaydet</button>
+  </div>
+</div>
+</div>
+
+<script>
+const ICONS=['💼','🎨','📚','🎯','🏋️','💡','🔧','🌱','✈️','🎵','📱','🏠'];
+const MONTHS=['OCAK','ŞUBAT','MART','NİSAN','MAYIS','HAZİRAN','TEMMUZ','AĞUSTOS','EYLÜL','EKİM','KASIM','ARALIK'];
+const WDF=['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+const WDSHORT=['PAZ','PAZ','SAL','ÇAR','PER','CUM','CMT','PAZ'];
+let selIcon=ICONS[0],selIconImg=null,medTgt=null,selDay=null,curTab='cal';
+const now=new Date(),TD=now.getDate(),TM=now.getMonth(),TY=now.getFullYear();
+let S={user:null,cats:[
+  {id:1,name:'Kariyer & Yönetim',icon:'💼',iconImg:null,open:true,tasks:[
+    {id:1,text:'Haftalık ekip toplantısı notları',done:false,media:null},
+    {id:2,text:'Q2 raporu taslağı',done:false,media:null}]},
+  {id:2,name:'Freelance Tasarım',icon:'🎨',iconImg:null,open:false,tasks:[
+    {id:3,text:'Burger markası logo taslakları',done:false,media:null}]},
+  {id:3,name:'Kişisel Gelişim',icon:'📚',iconImg:null,open:false,tasks:[
+    {id:5,text:'10 dk kural — akşam çalışma',done:false,media:null}]}
+],calTasks:{},nid:30};
+
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.getElementById(id).classList.add('on');}
+function navTo(n){
+  ['nb-home','nb-cal','nb-tasks'].forEach(x=>document.getElementById(x).classList.remove('on'));
+  document.getElementById('nb-'+n).classList.add('on');
+  ['P-home','P-cal','P-tasks'].forEach(p=>document.getElementById(p).classList.remove('on'));
+  if(n==='home')document.getElementById('P-home').classList.add('on');
+  else if(n==='cal'){document.getElementById('P-cal').classList.add('on');renderCalUpcoming();}
+  else if(n==='tasks'){document.getElementById('P-tasks').classList.add('on');renderCats2();}
+}
+function swTab(t){
+  curTab=t;
+  document.getElementById('tb-cal').className='tb'+(t==='cal'?' on':'');
+  document.getElementById('tb-gen').className='tb'+(t==='gen'?' on':'');
+  document.getElementById('V-cal').style.display=t==='cal'?'block':'none';
+  document.getElementById('V-gen').style.display=t==='gen'?'block':'none';
+}
+function doLogin(){const e=document.getElementById('le').value;if(!e)return;const n=e.split('@')[0];S.user={name:n,initials:n.substring(0,2).toUpperCase()};initMain();showScreen('S-main');}
+function doReg(){const n=document.getElementById('rn').value,e=document.getElementById('re').value;if(!n||!e)return;S.user={name:n.split(' ')[0],initials:n.substring(0,2).toUpperCase()};initMain();showScreen('S-main');}
+function logout(){if(!confirm('Çıkış?'))return;S.user=null;showScreen('S-login');}
+function initMain(){
+  document.getElementById('av').textContent=S.user.initials;
+  document.getElementById('hd').textContent=TD;
+  document.getElementById('hm').textContent=MONTHS[TM];
+  document.getElementById('hy').textContent=TY;
+  document.getElementById('hw').textContent=WDSHORT[now.getDay()]||'---';
+  buildCal();renderAll();
+}
+function buildCal(){
+  const g=document.getElementById('cgrid');g.innerHTML='';
+  const first=new Date(TY,TM,1).getDay(),off=first===0?6:first-1,days=new Date(TY,TM+1,0).getDate();
+  for(let i=0;i<off;i++){const c=document.createElement('div');c.className='cc emp';g.appendChild(c);}
+  for(let d=1;d<=days;d++){
+    const c=document.createElement('div');
+    const ht=S.calTasks[d]&&S.calTasks[d].length>0;
+    let cl='cc '+(d<TD?'past':d===TD?'today':'fut')+(ht?' dot':'');
+    c.className=cl;c.textContent=d;c.onclick=()=>openDay(d);g.appendChild(c);
+  }
+}
+function openDay(d){
+  selDay=d;const date=new Date(TY,TM,d);
+  document.getElementById('dvt').textContent=d+' '+MONTHS[TM].charAt(0)+MONTHS[TM].slice(1).toLowerCase();
+  document.getElementById('dvs').textContent=WDF[date.getDay()];
+  renderDV();showScreen('S-day');
+}
+function renderDV(){
+  const tasks=S.calTasks[selDay]||[];
+  document.getElementById('dvtasks').innerHTML=tasks.length===0?'<div style="padding:.75rem 0;color:var(--ink3);font-size:13px;font-weight:300">Bu gün için takvim görevi yok.</div>':tasks.map(t=>`<div class="dtr"><div class="dtc ${t.done?'on':''}" onclick="togDV(${t.id})">${t.done?'✓':''}</div><div class="dtx ${t.done?'dn':''}">${t.text}</div></div>`).join('');
+  const gp=[];S.cats.forEach(c=>c.tasks.filter(t=>!t.done).forEach(t=>gp.push({...t,catName:c.name})));
+  document.getElementById('dvgen').innerHTML=gp.length===0?'<div style="padding:.75rem 0;color:var(--ink3);font-size:13px;font-weight:300">Bekleyen genel görev yok.</div>':gp.map(t=>`<div class="dtr"><div class="dtc"></div><div class="dtx">${t.text}</div><span class="dtcat">${t.catName}</span></div>`).join('');
+}
+function togDV(id){const t=(S.calTasks[selDay]||[]).find(t=>t.id===id);if(t)t.done=!t.done;renderDV();renderAll();buildCal();}
+function addDayT(){const inp=document.getElementById('dvinput');const txt=inp.value.trim();if(!txt)return;if(!S.calTasks[selDay])S.calTasks[selDay]=[];S.calTasks[selDay].push({id:S.nid++,text:txt,done:false});inp.value='';renderDV();renderAll();buildCal();}
+function renderAll(){renderToday();renderCats();updateStats();}
+function renderToday(){
+  const tasks=S.calTasks[TD]||[];
+  document.getElementById('todaylist').innerHTML=tasks.length===0?'<div style="padding:1rem 0;text-align:center;color:var(--ink3);font-size:13px;font-weight:300">Bugün için takvim görevi yok.</div>':tasks.map(t=>`<div class="tt"><div class="tc ${t.done?'on':''}" onclick="togTD(${t.id})">${t.done?'✓':''}</div><div class="ttx ${t.done?'dn':''}">${t.text}</div></div>`).join('');
+}
+function togTD(id){const t=(S.calTasks[TD]||[]).find(t=>t.id===id);if(t)t.done=!t.done;renderToday();updateStats();}
+function addToday(){const inp=document.getElementById('tdinput');const txt=inp.value.trim();if(!txt)return;if(!S.calTasks[TD])S.calTasks[TD]=[];S.calTasks[TD].push({id:S.nid++,text:txt,done:false});inp.value='';renderToday();updateStats();buildCal();}
+function updateStats(){const tasks=S.calTasks[TD]||[];const done=tasks.filter(t=>t.done).length,pend=tasks.filter(t=>!t.done).length,pct=done+pend>0?Math.round(done/(done+pend)*100):0;document.getElementById('sd').textContent=done;document.getElementById('sp').textContent=pend;document.getElementById('pp').textContent=pct+'%';document.getElementById('pb').style.width=pct+'%';}
+function renderCalUpcoming(){
+  const cont=document.getElementById('cal-upcoming');const days=new Date(TY,TM+1,0).getDate();let html='';
+  for(let d=TD;d<=days;d++){const tasks=S.calTasks[d]||[];if(tasks.length>0){const date=new Date(TY,TM,d);html+=`<div style="margin-bottom:1rem"><div style="font-size:11px;color:var(--ink3);letter-spacing:.5px;margin-bottom:6px;font-weight:500">${d} ${MONTHS[TM].charAt(0)+MONTHS[TM].slice(1).toLowerCase()} · ${WDF[date.getDay()]}</div>${tasks.map(t=>`<div class="tt"><div class="tc ${t.done?'on':''}" onclick="togCT2(${d},${t.id})">${t.done?'✓':''}</div><div class="ttx ${t.done?'dn':''}">${t.text}</div></div>`).join('')}</div>`;}}
+  cont.innerHTML=html||'<div style="padding:1rem 0;color:var(--ink3);font-size:13px;font-weight:300">Takvimde henüz görev yok. Bir güne tıklayarak ekleyebilirsin.</div>';
+}
+function togCT2(d,id){const t=(S.calTasks[d]||[]).find(t=>t.id===id);if(t)t.done=!t.done;renderCalUpcoming();renderAll();buildCal();}
+function catHTML(cat,sfx){
+  const pend=cat.tasks.filter(t=>!t.done),done=cat.tasks.filter(t=>t.done);
+  const iH=cat.iconImg?`<img src="${cat.iconImg}">`:`<span>${cat.icon}</span>`;
+  return `<div class="kk"><div class="kh" onclick="togCat('${sfx}',${cat.id})"><div class="kl"><div class="ki" onclick="event.stopPropagation()">${iH}<div class="ki-ov">↑</div><input type="file" accept="image/*" onchange="upCI(event,${cat.id})"></div><div><div class="kn">${cat.name}</div><div class="km">${pend.length} bekleyen · ${done.length} tamamlandı</div></div></div><div class="kr">${done.length>0?`<span class="kc or">${done.length} ✓</span>`:''}<span class="kc">${pend.length}</span><span style="font-size:10px;color:var(--ink3);cursor:pointer;padding:4px" onclick="event.stopPropagation();delCat(${cat.id})">✕</span><span class="ch ${cat.open?'op':''}">▼</span></div></div><div class="tw ${cat.open?'op':''}" id="tw${sfx}-${cat.id}">${pend.map(t=>`<div class="tr"><div class="trch ${t.done?'on':''}" onclick="togCatT(${cat.id},${t.id})">${t.done?'✓':''}</div><div class="trb"><div class="trx ${t.done?'dn':''}">${t.text}</div><div style="margin-top:3px"><button style="padding:3px 8px;border-radius:99px;border:1px solid var(--bg3);background:transparent;color:var(--ink3);font-size:10px;cursor:pointer;font-family:var(--f)" onclick="openMed(${cat.id},${t.id})">+ medya</button></div></div></div>`).join('')}<div class="ar"><input type="text" placeholder="Görev ekle..." id="ti${sfx}-${cat.id}" onkeydown="if(event.key==='Enter')addTask(${cat.id},'${sfx}')"><button onclick="addTask(${cat.id},'${sfx}')">+</button></div></div></div>`;
+}
+function renderCats(){const l=document.getElementById('catlist');const a=document.getElementById('archlist');if(!l)return;let arch=[];l.innerHTML=S.cats.map(c=>{cat=c;arch.push(...c.tasks.filter(t=>t.done).map(t=>({...t,catName:c.name})));return catHTML(c,'A');}).join('');a.innerHTML=arch.length>0?`<div class="arch"><div class="archl">Tamamlananlar (${arch.length})</div>${arch.map(t=>`<div class="archi">${t.text}<span style="font-size:10px">${t.catName}</span></div>`).join('')}</div>`:'';
+}
+function renderCats2(){const l=document.getElementById('tasklist2');const a=document.getElementById('archlist2');if(!l)return;let arch=[];l.innerHTML=S.cats.map(c=>{arch.push(...c.tasks.filter(t=>t.done).map(t=>({...t,catName:c.name})));return catHTML(c,'B');}).join('');a.innerHTML=arch.length>0?`<div class="arch"><div class="archl">Tamamlananlar (${arch.length})</div>${arch.map(t=>`<div class="archi">${t.text}<span style="font-size:10px">${t.catName}</span></div>`).join('')}</div>`:'';
+}
+function togCat(sfx,id){const c=S.cats.find(c=>c.id===id);c.open=!c.open;sfx==='A'?renderCats():renderCats2();}
+function togCatT(cid,tid){const cat=S.cats.find(c=>c.id===cid);const t=cat.tasks.find(t=>t.id===tid);t.done=!t.done;renderAll();renderCats2();}
+function addTask(cid,sfx){const inp=document.getElementById('ti'+sfx+'-'+cid);const txt=inp?inp.value.trim():'';if(!txt)return;S.cats.find(c=>c.id===cid).tasks.push({id:S.nid++,text:txt,done:false,media:null});inp.value='';renderAll();renderCats2();}
+function delCat(id){if(!confirm('Sil?'))return;S.cats=S.cats.filter(c=>c.id!==id);renderAll();renderCats2();}
+function upCI(e,cid){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{S.cats.find(c=>c.id===cid).iconImg=ev.target.result;renderAll();renderCats2();};r.readAsDataURL(f);}
+function openAC(){const g=document.getElementById('igrid');selIconImg=null;selIcon=ICONS[0];g.innerHTML=`<div class="io io-up" id="io-up-btn">➕<input type="file" accept="image/*" onchange="upNI(event)"></div>`+ICONS.map((ic,i)=>`<div class="io ${i===0?'sl':''}" onclick="selI(this,'${ic}')">${ic}</div>`).join('');document.getElementById('cn').value='';oM('M-cat');}
+function upNI(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{selIconImg=ev.target.result;selIcon=null;document.querySelectorAll('.io').forEach(el=>el.classList.remove('sl'));const btn=document.getElementById('io-up-btn');btn.classList.add('sl');btn.innerHTML=`<img src="${selIconImg}"><input type="file" accept="image/*" onchange="upNI(event)" style="position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0">`;};r.readAsDataURL(f);}
+function selI(el,ic){document.querySelectorAll('.io').forEach(e=>e.classList.remove('sl'));el.classList.add('sl');selIcon=ic;selIconImg=null;}
+function addCat(){const n=document.getElementById('cn').value.trim();if(!n)return;S.cats.push({id:S.nid++,name:n,icon:selIcon||'📁',iconImg:selIconImg||null,open:true,tasks:[]});selIconImg=null;selIcon=ICONS[0];cM('M-cat');renderAll();}
+function openMed(cid,tid){medTgt={cid,tid};const t=S.cats.find(c=>c.id===cid).tasks.find(t=>t.id===tid);document.getElementById('mmt').textContent=t.text.substring(0,30)+'...';document.getElementById('mmn').value=t.media?.note||'';document.getElementById('mmi').value=t.media?.img||'';document.getElementById('mma').value=t.media?.audio||'';oM('M-med');}
+function savMed(){if(!medTgt)return;const t=S.cats.find(c=>c.id===medTgt.cid).tasks.find(t=>t.id===medTgt.tid);const m={note:document.getElementById('mmn').value,img:document.getElementById('mmi').value,audio:document.getElementById('mma').value};t.media=(m.note||m.img||m.audio)?m:null;cM('M-med');renderAll();}
+function oM(id){document.getElementById(id).classList.add('op');}
+function cM(id){document.getElementById(id).classList.remove('op');}
+</script>
+</body>
+</html>
